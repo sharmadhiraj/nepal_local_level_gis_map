@@ -37,25 +37,29 @@ class _HomeScreenState extends State<HomeScreen> {
     return FlutterMap(
       options: const MapOptions(
         initialCenter: LatLng(28.26, 83.96),
-        initialZoom: 6,
+        initialZoom: 7,
       ),
       children: [
         TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          urlTemplate: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
         ),
-        PolygonLayer(
-          polygonCulling: false,
-          polygons: _polygons
-              .map(
-                (e) => Polygon(
-                  points: e,
-                  borderStrokeWidth: 2,
-                  borderColor: Colors.blue,
-                ),
-              )
-              .toList(),
-        ),
+        _buildPolygonLayer(),
       ],
+    );
+  }
+
+  PolygonLayer _buildPolygonLayer() {
+    return PolygonLayer(
+      polygonCulling: false,
+      polygons: _polygons
+          .map(
+            (e) => Polygon(
+              points: e,
+              borderStrokeWidth: 2,
+              borderColor: Colors.blue,
+            ),
+          )
+          .toList(),
     );
   }
 
