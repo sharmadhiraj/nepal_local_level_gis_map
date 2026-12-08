@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepal_local_level_gis_map/features/map/map_screen.dart';
 
 const appName = "Nepal Local Levels";

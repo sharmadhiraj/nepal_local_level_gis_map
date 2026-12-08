@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nepal_local_level_gis_map/models/local_level.dart';
 import 'package:nepal_local_level_gis_map/models/local_level_type.dart';
 import 'package:nepal_local_level_gis_map/models/map_coloring.dart';
