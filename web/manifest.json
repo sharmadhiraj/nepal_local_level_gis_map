@@ -1,12 +1,12 @@
 {
-    "name": "nepal_local_level_gis_map",
-    "short_name": "nepal_local_level_gis_map",
+    "name": "Nepal Local Levels",
+    "short_name": "Nepal Local Levels",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A simple GIS map showing the administrative boundaries and geographic data of municipalities in Nepal.",
-    "orientation": "portrait-primary",
+    "background_color": "#00796B",
+    "theme_color": "#00796B",
+    "description": "Map of Nepal's 753 local levels: tap for name, type, district and province, search and color by province or type.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

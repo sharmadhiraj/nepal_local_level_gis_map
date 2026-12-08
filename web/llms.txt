@@ -1,0 +1,41 @@
+# Nepal Local Level GIS Map
+
+> Flutter sample app that reads a shapefile (.shp + .dbf) with the shapefile package and shows Nepal's 753 local levels and 24 protected areas on a flutter_map map you can tap, search and color by province or type.
+
+## When to use
+
+- Use it when you need a working example of loading a shapefile with attributes in Flutter, drawing it with flutter_map's PolygonLayer, tap hit testing with LayerHitNotifier, or a map of Nepal's municipalities and rural municipalities.
+- Not for: a pub.dev package (it is an app to copy from), ward-level boundaries, or offline maps (tiles load from OpenStreetMap).
+
+## Facts
+
+- Data: 777 polygon records, 753 local levels (6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities, 460 Rural Municipalities) plus 24 protected or special areas, 77 districts, 7 provinces.
+- Source: Open Knowledge Nepal Local Boundaries, CC BY 4.0. Tiles: OpenStreetMap.
+- Platforms: Android, iOS, web. Flutter 3.47 or newer. Version 2.0.0. Code license MIT.
+- Dependencies: flutter_map 8.4, latlong2 0.10, shapefile 1.0, url_launcher.
+
+## Run
+
+git clone https://github.com/sharmadhiraj/nepal_local_level_gis_map.git && cd nepal_local_level_gis_map && flutter pub get && flutter run
+
+## Code
+
+- `loadLocalLevels(AssetBundle bundle)`: reads assets/local_levels.shp and .dbf, parses them with `compute`, returns `List<LocalLevel>`.
+- `parseLocalLevels(({Uint8List shapes, Uint8List table}) files)`: shapefile bytes to `List<LocalLevel>`.
+- `LocalLevel`: name, type, district, province, shapes (outer ring then holes), bounds, summary, colorFor(MapColoring), matches(query), parseFeatures(features), formatDistrict(name).
+- `LocalLevelType`: Metropolitan City, Sub-Metropolitan City, Municipality, Rural Municipality, National Park, Wildlife Reserve, Hunting Reserve, Watershed and Wildlife Reserve, Development Area.
+- `Province`: Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim (from STATE_CODE 1 to 7).
+- `MapScreen`: map, tap to identify, search, legend with coloring switch.
+
+## Example
+
+```dart
+final collection = await featureCollection(Stream.value(shpBytes), dbf: Stream.value(dbfBytes));
+final localLevels = LocalLevel.parseFeatures((collection["features"] as List<dynamic>).cast<Map<String, dynamic>>());
+```
+
+## Links
+
+- [README](https://github.com/sharmadhiraj/nepal_local_level_gis_map#readme): features, data mapping, credits
+- [Live demo](https://sharmadhiraj.github.io/nepal_local_level_gis_map/): the web build on GitHub Pages
+- [Data source](https://github.com/openknowledgenp/localboundaries): Open Knowledge Nepal Local Boundaries, CC BY 4.0

@@ -1,35 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A simple GIS map showing the administrative boundaries and geographic data of municipalities in Nepal.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nepal Local Levels Map: 753 municipalities and rural municipalities</title>
+  <meta name="description" content="Interactive map of Nepal's 753 local levels and 24 protected areas: tap a boundary for its name, type, district and province, search by name, color by province or type. A Flutter shapefile (.shp + .dbf) sample built with flutter_map.">
+  <link rel="canonical" href="https://sharmadhiraj.github.io/nepal_local_level_gis_map/">
 
-  <!-- iOS meta tags & icons -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nepal Local Levels Map">
+  <meta property="og:description" content="Interactive map of Nepal's 753 local levels and 24 protected areas: tap a boundary for its name, type, district and province, search by name, color by province or type. A Flutter shapefile (.shp + .dbf) sample built with flutter_map.">
+  <meta property="og:url" content="https://sharmadhiraj.github.io/nepal_local_level_gis_map/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/sharmadhiraj/nepal_local_level_gis_map/main/screenshots/provinces.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nepal Local Levels Map",
+    "description": "Interactive map of Nepal's 753 local levels and 24 protected areas: tap a boundary for its name, type, district and province, search by name, color by province or type. A Flutter shapefile (.shp + .dbf) sample built with flutter_map.",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "url": "https://sharmadhiraj.github.io/nepal_local_level_gis_map/",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "sameAs": ["https://github.com/sharmadhiraj/nepal_local_level_gis_map"]
+  }
+  </script>
+
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="nepal_local_level_gis_map">
+  <meta name="apple-mobile-web-app-title" content="Nepal Local Levels">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>Nepal Local Level GIS Map</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
