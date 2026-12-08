@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="nepal_local_level_gis_map"
+        android:label="Nepal Local Levels"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
