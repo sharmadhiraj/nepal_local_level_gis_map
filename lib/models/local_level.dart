@@ -32,6 +32,23 @@ class LocalLevel {
     MapColoring.type => type.category.color,
   };
 
+  /// Whether [point] lies inside one of the shapes, outside its holes. Uses the full boundary, not the simplified
+  /// one the map draws, so small local levels stay tappable when zoomed out.
+  bool contains(LatLng point) {
+    if (!bounds.contains(point)) return false;
+    return shapes.any(
+      (rings) => _ringContains(rings.first, point) && !rings.skip(1).any((hole) => _ringContains(hole, point)),
+    );
+  }
+
+  /// The local level at [point], or null outside every boundary.
+  static LocalLevel? at(List<LocalLevel> localLevels, LatLng point) {
+    for (final localLevel in localLevels) {
+      if (localLevel.contains(point)) return localLevel;
+    }
+    return null;
+  }
+
   bool matches(String query) {
     final String needle = query.trim().toLowerCase();
     return name.toLowerCase().contains(needle) || district.toLowerCase().contains(needle);
@@ -82,6 +99,22 @@ class LocalLevel {
       "MultiPolygon" => [for (final polygon in coordinates) _parseRings(polygon as List<dynamic>)],
       final Object? type => throw FormatException("Unsupported geometry $type"),
     };
+  }
+
+  static bool _ringContains(List<LatLng> ring, LatLng point) {
+    bool inside = false;
+    for (int current = 0, previous = ring.length - 1; current < ring.length; previous = current++) {
+      final LatLng start = ring[current];
+      final LatLng end = ring[previous];
+      final bool crosses = (start.latitude > point.latitude) != (end.latitude > point.latitude);
+      if (crosses &&
+          point.longitude <
+              (end.longitude - start.longitude) * (point.latitude - start.latitude) / (end.latitude - start.latitude) +
+                  start.longitude) {
+        inside = !inside;
+      }
+    }
+    return inside;
   }
 
   static PolygonRings _parseRings(List<dynamic> rings) => [

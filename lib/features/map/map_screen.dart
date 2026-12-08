@@ -28,16 +28,14 @@ class _MapScreenState extends State<MapScreen> {
   static final _boundariesSource = Uri.parse("https://github.com/openknowledgenp/localboundaries");
 
   final _mapController = MapController();
-  final _hitNotifier = LayerHitNotifier<LocalLevel>(null);
   late final Future<List<LocalLevel>> _localLevels = loadLocalLevels(rootBundle);
 
   MapColoring _coloring = MapColoring.province;
   LocalLevel? _selected;
-  List<Polygon<LocalLevel>>? _polygons;
+  List<Polygon>? _polygons;
 
   @override
   void dispose() {
-    _hitNotifier.dispose();
     _mapController.dispose();
     super.dispose();
   }
@@ -81,7 +79,7 @@ class _MapScreenState extends State<MapScreen> {
         initialCameraFit: CameraFit.bounds(bounds: _nepalBounds, padding: const EdgeInsets.fromLTRB(24, 24, 24, 200)),
         minZoom: 5,
         maxZoom: 16,
-        onTap: (_, _) => _select(null),
+        onTap: (_, point) => _select(LocalLevel.at(localLevels, point)),
       ),
       children: [
         TileLayer(
@@ -90,10 +88,7 @@ class _MapScreenState extends State<MapScreen> {
         ),
         Semantics(
           label: "Local level boundaries, tap one to see its details",
-          child: GestureDetector(
-            onTap: () => _select(_hitNotifier.value?.hitValues.firstOrNull),
-            child: PolygonLayer<LocalLevel>(hitNotifier: _hitNotifier, polygons: _polygonsFor(localLevels)),
-          ),
+          child: PolygonLayer(polygons: _polygonsFor(localLevels)),
         ),
         if (_selected case final selected?) PolygonLayer(polygons: _highlightFor(selected)),
         _buildAttribution(),
@@ -157,18 +152,17 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
-  List<Polygon<LocalLevel>> _polygonsFor(List<LocalLevel> localLevels) {
+  List<Polygon> _polygonsFor(List<LocalLevel> localLevels) {
     if (localLevels.isEmpty) return const [];
     return _polygons ??= [
       for (final localLevel in localLevels)
         for (final rings in localLevel.shapes)
-          Polygon<LocalLevel>(
+          Polygon(
             points: rings.first,
             holePointsList: rings.skip(1).toList(),
             color: localLevel.colorFor(_coloring).withValues(alpha: 0.3),
             borderColor: localLevel.colorFor(_coloring),
             borderStrokeWidth: 0.8,
-            hitValue: localLevel,
           ),
     ];
   }

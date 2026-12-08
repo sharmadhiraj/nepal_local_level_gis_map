@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nepal_local_level_gis_map/features/map/map_screen.dart';
-import 'package:nepal_local_level_gis_map/models/local_level.dart';
 
 void main() {
   setUpAll(() {
@@ -34,7 +33,7 @@ void main() {
     await pumpLoadedMap(tester);
     expect(find.text("Bagmati (124)"), findsOneWidget);
     expect(find.byTooltip("Search local levels"), findsOneWidget);
-    final PolygonLayer<LocalLevel> boundaries = tester.widget(find.byType(PolygonLayer<LocalLevel>));
+    final PolygonLayer boundaries = tester.widget(find.byType(PolygonLayer).first);
     expect(boundaries.polygons, hasLength(777));
   });
 

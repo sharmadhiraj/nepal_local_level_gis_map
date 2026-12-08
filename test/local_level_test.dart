@@ -57,6 +57,13 @@ void main() {
     expect(localLevels.any((level) => level.shapes.any((rings) => rings.length > 1)), isTrue);
   });
 
+  test("finds the local level under a point, including small ones in the Kathmandu Valley", () {
+    expect(LocalLevel.at(localLevels, const LatLng(27.7172, 85.324))?.name, "Kathmandu");
+    expect(LocalLevel.at(localLevels, const LatLng(27.6727, 85.4298))?.name, "Bhaktapur");
+    expect(LocalLevel.at(localLevels, const LatLng(28.2096, 83.9856))?.name, "Pokhara Lekhnath");
+    expect(LocalLevel.at(localLevels, const LatLng(25.6, 85.1)), isNull);
+  });
+
   test("formats district names", () {
     expect(LocalLevel.formatDistrict("NAWALPARASI_E"), "Nawalparasi East");
     expect(LocalLevel.formatDistrict("RUKUM_W"), "Rukum West");
