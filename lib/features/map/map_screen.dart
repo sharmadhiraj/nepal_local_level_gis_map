@@ -11,12 +11,9 @@ import 'package:nepal_local_level_gis_map/models/map_coloring.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({required this.title, this.bundle, super.key});
+  const MapScreen({required this.title, super.key});
 
   final String title;
-
-  /// Asset bundle to read the shapefile from; the root bundle when null.
-  final AssetBundle? bundle;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -32,7 +29,7 @@ class _MapScreenState extends State<MapScreen> {
 
   final _mapController = MapController();
   final _hitNotifier = LayerHitNotifier<LocalLevel>(null);
-  late final Future<List<LocalLevel>> _localLevels = loadLocalLevels(widget.bundle ?? rootBundle);
+  late final Future<List<LocalLevel>> _localLevels = loadLocalLevels(rootBundle);
 
   MapColoring _coloring = MapColoring.province;
   LocalLevel? _selected;

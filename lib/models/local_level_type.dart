@@ -34,7 +34,5 @@ enum LocalLevelType {
   final String sourceName;
   final LocalLevelCategory category;
 
-  bool get isLocalLevel => category != LocalLevelCategory.protectedArea;
-
   static LocalLevelType fromSourceName(String sourceName) => values.firstWhere((type) => type.sourceName == sourceName);
 }

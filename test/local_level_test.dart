@@ -24,7 +24,9 @@ void main() {
     final int shapes = localLevels.fold(0, (total, level) => total + level.shapes.length);
     expect(shapes, 777);
     expect(
-      localLevels.where((level) => level.type.isLocalLevel).map((level) => "${level.name}|${level.district}"),
+      localLevels
+          .where((level) => level.type.category != LocalLevelCategory.protectedArea)
+          .map((level) => "${level.name}|${level.district}"),
       hasLength(753),
     );
     expect(localLevels.map((level) => level.district).toSet(), hasLength(77));
