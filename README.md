@@ -11,7 +11,8 @@ levels and 24 protected areas into a map you can tap, search and color.
 
 - Draws all 777 boundary records from the bundled shapefile on OpenStreetMap tiles with
   [flutter_map](https://pub.dev/packages/flutter_map), including polygon holes.
-- Tap a boundary to highlight it and see its name, type, district and province.
+- Tap a boundary to highlight it and see its name, type, district and province. Taps are matched against the full
+  boundary (`LocalLevel.at`), so even the small Kathmandu Valley local levels can be picked when zoomed out.
 - Search by local level or district name, and the map zooms to the match.
 - Color the map by province (7) or by type: 6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities,
   460 Rural Municipalities, and 22 protected or special areas (parks, reserves, Lumbini).

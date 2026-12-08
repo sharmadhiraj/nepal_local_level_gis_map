@@ -4,7 +4,7 @@
 
 ## When to use
 
-- Use it when you need a working example of loading a shapefile with attributes in Flutter, drawing it with flutter_map's PolygonLayer, tap hit testing with LayerHitNotifier, or a map of Nepal's municipalities and rural municipalities.
+- Use it when you need a working example of loading a shapefile with attributes in Flutter, drawing it with flutter_map's PolygonLayer, finding the polygon under a tap with a point-in-polygon test, or a map of Nepal's municipalities and rural municipalities.
 - Not for: a pub.dev package (it is an app to copy from), ward-level boundaries, or offline maps (tiles load from OpenStreetMap).
 
 ## Facts
@@ -22,7 +22,7 @@ git clone https://github.com/sharmadhiraj/nepal_local_level_gis_map.git && cd ne
 
 - `loadLocalLevels(AssetBundle bundle)`: reads assets/local_levels.shp and .dbf, parses them with `compute`, returns `List<LocalLevel>`.
 - `parseLocalLevels(({Uint8List shapes, Uint8List table}) files)`: shapefile bytes to `List<LocalLevel>`.
-- `LocalLevel`: name, type, district, province, shapes (outer ring then holes), bounds, summary, colorFor(MapColoring), matches(query), parseFeatures(features), formatDistrict(name).
+- `LocalLevel`: name, type, district, province, shapes (outer ring then holes), bounds, summary, colorFor(MapColoring), matches(query), contains(point), at(localLevels, point), parseFeatures(features), formatDistrict(name).
 - `LocalLevelType`: Metropolitan City, Sub-Metropolitan City, Municipality, Rural Municipality, National Park, Wildlife Reserve, Hunting Reserve, Watershed and Wildlife Reserve, Development Area.
 - `Province`: Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim (from STATE_CODE 1 to 7).
 - `MapScreen`: map, tap to identify, search, legend with coloring switch.
