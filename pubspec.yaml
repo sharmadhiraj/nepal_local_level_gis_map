@@ -1,7 +1,7 @@
 name: nepal_local_level_gis_map
-description: "A simple GIS map showing the administrative boundaries and geographic data of municipalities in Nepal."
+description: "Flutter shapefile sample: a tappable, searchable map of Nepal's 753 local levels read from .shp and .dbf with flutter_map."
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.13.0
@@ -13,6 +13,7 @@ dependencies:
   flutter_map: ^8.4.0
   shapefile: ^1.0.1
   latlong2: ^0.10.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -25,4 +26,5 @@ flutter:
     enable-swift-package-manager: true
 
   assets:
-    - assets/local_unit.shp
+    - assets/local_levels.shp
+    - assets/local_levels.dbf

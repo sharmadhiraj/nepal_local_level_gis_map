@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:nepal_local_level_gis_map/screens/home.dart';
-import 'package:nepal_local_level_gis_map/util/constants.dart';
+import 'package:nepal_local_level_gis_map/features/map/map_screen.dart';
+
+const appName = "Nepal Local Levels";
 
 void main() {
-  runApp(const NepalLocalLevelGisMapApp());
+  runApp(const NepalLocalLevelsApp());
 }
 
-class NepalLocalLevelGisMapApp extends StatelessWidget {
-  const NepalLocalLevelGisMapApp({super.key});
+class NepalLocalLevelsApp extends StatelessWidget {
+  const NepalLocalLevelsApp({super.key});
+
+  static const _seedColor = Color(0xFF00796B);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: Constant.appName,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: false,
-      ),
-      home: const HomeScreen(),
+      title: appName,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: _seedColor),
+      darkTheme: ThemeData(colorSchemeSeed: _seedColor, brightness: Brightness.dark),
+      home: const MapScreen(title: appName),
     );
   }
 }

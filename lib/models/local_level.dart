@@ -1,0 +1,94 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:nepal_local_level_gis_map/models/local_level_type.dart';
+import 'package:nepal_local_level_gis_map/models/map_coloring.dart';
+import 'package:nepal_local_level_gis_map/models/province.dart';
+
+/// One polygon: the outer ring first, then its holes.
+typedef PolygonRings = List<List<LatLng>>;
+
+class LocalLevel {
+  const LocalLevel({
+    required this.name,
+    required this.type,
+    required this.district,
+    required this.province,
+    required this.shapes,
+  });
+
+  final String name;
+  final LocalLevelType type;
+  final String district;
+  final Province province;
+  final List<PolygonRings> shapes;
+
+  String get summary => "${type.label}, $district, ${province.label}";
+
+  LatLngBounds get bounds => LatLngBounds.fromPoints([for (final rings in shapes) ...rings.first]);
+
+  Color colorFor(MapColoring coloring) => switch (coloring) {
+    MapColoring.province => province.color,
+    MapColoring.type => type.category.color,
+  };
+
+  bool matches(String query) {
+    final String needle = query.trim().toLowerCase();
+    return name.toLowerCase().contains(needle) || district.toLowerCase().contains(needle);
+  }
+
+  /// Groups shapefile features (GeoJSON maps) by name and district, so a local level drawn as two records is one entry.
+  static List<LocalLevel> parseFeatures(List<Map<String, dynamic>> features) {
+    final grouped = <String, LocalLevel>{};
+    for (final feature in features) {
+      final Map<String, dynamic> properties = feature["properties"] as Map<String, dynamic>;
+      final String name = (properties["GaPa_NaPa"] as String).trim();
+      final String district = formatDistrict(properties["DISTRICT"] as String);
+      final key = "$name|$district";
+      final List<PolygonRings> shapes = _parseShapes(feature["geometry"] as Map<String, dynamic>);
+      final LocalLevel? existing = grouped[key];
+      grouped[key] = existing == null
+          ? LocalLevel(
+              name: name,
+              type: LocalLevelType.fromSourceName((properties["Type_GN"] as String).trim()),
+              district: district,
+              province: Province.fromCode((properties["STATE_CODE"] as num).toInt()),
+              shapes: shapes,
+            )
+          : LocalLevel(
+              name: name,
+              type: existing.type,
+              district: district,
+              province: existing.province,
+              shapes: [...existing.shapes, ...shapes],
+            );
+    }
+    return grouped.values.toList()..sort((a, b) => a.name.compareTo(b.name));
+  }
+
+  /// `NAWALPARASI_E` becomes `Nawalparasi East`.
+  static String formatDistrict(String sourceName) {
+    const suffixes = {"E": "East", "W": "West"};
+    return sourceName
+        .split("_")
+        .map((word) => suffixes[word] ?? "${word[0]}${word.substring(1).toLowerCase()}")
+        .join(" ");
+  }
+
+  static List<PolygonRings> _parseShapes(Map<String, dynamic> geometry) {
+    final coordinates = geometry["coordinates"] as List<dynamic>;
+    return switch (geometry["type"]) {
+      "Polygon" => [_parseRings(coordinates)],
+      "MultiPolygon" => [for (final polygon in coordinates) _parseRings(polygon as List<dynamic>)],
+      final Object? type => throw FormatException("Unsupported geometry $type"),
+    };
+  }
+
+  static PolygonRings _parseRings(List<dynamic> rings) => [
+    for (final ring in rings)
+      [
+        for (final point in ring as List<dynamic>)
+          LatLng(((point as List<dynamic>)[1] as num).toDouble(), (point[0] as num).toDouble()),
+      ],
+  ];
+}
