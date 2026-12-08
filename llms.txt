@@ -12,7 +12,7 @@
 - Data: 777 polygon records, 753 local levels (6 Metropolitan Cities, 11 Sub-Metropolitan Cities, 276 Municipalities, 460 Rural Municipalities) plus 24 protected or special areas, 77 districts, 7 provinces.
 - Source: Open Knowledge Nepal Local Boundaries, CC BY 4.0. Tiles: OpenStreetMap.
 - Platforms: Android, iOS, web. Flutter 3.47 or newer. Version 2.0.0. Code license MIT.
-- Dependencies: flutter_map 8.4, latlong2 0.10, shapefile 1.0, url_launcher.
+- Dependencies: flutter_map 8.4, latlong2 0.10, shapefile 1.0, material_ui, url_launcher.
 
 ## Run
 
